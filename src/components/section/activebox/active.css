@@ -1,0 +1,378 @@
+.active-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: rgba(26, 26, 26, 0.8);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.gradient-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.gradient-sphere {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.3;
+  animation: float 10s ease-in-out infinite;
+}
+
+.gradient-sphere.primary {
+  background: radial-gradient(circle at center, #ff4e50, transparent);
+  top: -300px;
+  left: -300px;
+}
+
+.gradient-sphere.secondary {
+  background: radial-gradient(circle at center, #f9d423, transparent);
+  bottom: -300px;
+  right: -300px;
+  animation-delay: -5s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(30px, -30px);
+  }
+}
+
+.active-title {
+  text-align: center;
+  color: #ffffff;
+  margin: 2rem 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Calendar styles */
+.calendar {
+  background-color: rgba(42, 42, 42, 0.8);
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: rgba(51, 51, 51, 0.8);
+  color: #ffffff;
+}
+
+.calendar-header h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.calendar-header button {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+}
+
+.calendar-header button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background-color: rgba(51, 51, 51, 0.6);
+  padding: 0.5rem;
+}
+
+.calendar-day-name {
+  text-align: center;
+  color: #999999;
+  font-weight: 600;
+  padding: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background-color: rgba(42, 42, 42, 0.6);
+  padding: 1px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  background-color: rgba(58, 58, 58, 0.8);
+  color: #ffffff;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.calendar-day:hover {
+  background-color: rgba(74, 74, 74, 0.8);
+  transform: scale(1.05);
+}
+
+.calendar-day.empty {
+  background-color: rgba(42, 42, 42, 0.4);
+  cursor: default;
+}
+
+.calendar-day.today {
+  background-color: rgba(74, 74, 74, 0.8);
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.calendar-day.selected {
+  background-color: rgba(90, 90, 90, 0.8);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.day-number {
+  font-size: 0.9rem;
+}
+
+.training-indicator {
+  margin-top: 0.5rem;
+}
+
+.training-icon {
+  transition: all 0.3s ease;
+}
+
+.training-icon:hover {
+  transform: scale(1.2);
+}
+
+.training-icon.strength {
+  color: #ff9800;
+}
+.training-icon.cardio {
+  color: #4caf50;
+}
+.training-icon.swim {
+  color: #2196f3;
+}
+.training-icon.bike {
+  color: #9c27b0;
+}
+.training-icon.rest {
+  color: #ffc107;
+}
+.training-icon.missed {
+  color: #f44336;
+}
+
+/* Day details styles */
+.day-details {
+  background-color: rgba(42, 42, 42, 0.8);
+  border-radius: 15px;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.day-details h3 {
+  color: #ffffff;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.training-details p {
+  color: #cccccc;
+  margin-bottom: 0.5rem;
+}
+
+/* Training stats styles */
+.training-stats {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(42, 42, 42, 0.8);
+  border-radius: 15px;
+  padding: 1rem;
+  flex: 1;
+  min-width: 120px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+}
+
+.stat-item svg {
+  margin-bottom: 0.5rem;
+}
+
+.stat-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+}
+
+.stat-label {
+  color: #ffffff;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* Overall stats styles */
+.overall-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.overall-stat-item {
+  display: flex;
+  align-items: center;
+  background-color: rgba(42, 42, 42, 0.8);
+  border-radius: 15px;
+  padding: 1rem;
+  flex: 1;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.overall-stat-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+}
+
+.overall-stat-item svg {
+  margin-right: 0.5rem;
+  color: #f9d423;
+}
+
+.overall-stat-item span {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+/* Progress bar styles */
+.progress-bar-container {
+  background-color: rgba(42, 42, 42, 0.8);
+  border-radius: 15px;
+  padding: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.progress-bar {
+  background-color: rgba(58, 58, 58, 0.8);
+  border-radius: 10px;
+  height: 20px;
+  overflow: hidden;
+}
+
+.progress {
+  background: linear-gradient(90deg, #ff4e50, #f9d423);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: width 0.5s ease-in-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .active-container {
+    padding: 1rem;
+  }
+  .calendar-day {
+    padding: 0.25rem;
+  }
+  .training-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .training-stats,
+  .overall-stats {
+    flex-direction: column;
+  }
+  .stat-item,
+  .overall-stat-item {
+    width: 100%;
+  }
+}
+
+/* Animations */
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  }
+}
+
+.calendar-day.today {
+  animation: glow 2s infinite;
+}
+
+.progress {
+  background-size: 200% 100%;
+  animation: gradient 5s ease infinite;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
